@@ -84,9 +84,10 @@ h1{font:400 30px/1.1 var(--script);margin:0;flex:1;color:#fff4e0;white-space:now
 .crow.solo #addbtn{flex:1}
 /* byline row inside the card meta: creator name and the unchecked tag */
 #facts{display:contents}
-#meta.by{display:grid;grid-template-columns:1fr auto;gap:6px 10px}
+#meta.by{display:grid;grid-template-columns:1fr auto auto;gap:6px 10px}
 #meta.by #byline{grid-column:1;grid-row:1;min-width:0}
-#meta.by #fav{grid-column:2;grid-row:1}
+#meta.by #share{grid-column:2;grid-row:1}
+#meta.by #fav{grid-column:3;grid-row:1}
 #meta.by #facts{grid-column:1/-1;grid-row:2;display:flex;align-items:center;gap:7px 10px;flex-wrap:wrap}
 #byline{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .badge.by{color:var(--cream)}
@@ -137,6 +138,11 @@ h1{font:400 30px/1.1 var(--script);margin:0;flex:1;color:#fff4e0;white-space:now
 #date{font:13px var(--typer,monospace);color:#5c4a33;white-space:nowrap}
 #orig{white-space:nowrap}
 #fav{flex:none}
+#share{flex:none;margin-left:auto;width:44px;height:44px;border:0;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;color:var(--cream);background:#000;box-shadow:0 0 0 2px #6b6b6b;cursor:pointer;padding:0}
+#share svg{width:21px;height:21px}
+#share:active{transform:scale(.88)}
+#share:not([hidden])+#fav{margin-left:0}
+#toast{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom) + 92px);transform:translateX(-50%);z-index:30;padding:10px 18px;border-radius:999px;background:#000;color:var(--cream);font:15px/1.2 var(--type);box-shadow:0 0 0 2px #6b6b6b,0 6px 18px rgba(0,0,0,.5);pointer-events:none}
 @media (max-width:400px){#meta{gap:7px} #date{font-size:12px} #orig{font-size:13px}}
 .item .d{display:block;margin-top:4px;font:12px var(--typer,monospace);color:#7a6548}
 .badge{font:12px/1 var(--punch);letter-spacing:.12em;text-transform:uppercase;color:var(--gold);background:#000;padding:5px 9px;transform:skewX(-10deg)}
@@ -231,6 +237,7 @@ h1{font:400 30px/1.1 var(--script);margin:0;flex:1;color:#fff4e0;white-space:now
       <div id="facts"><span id="badges"></span>
       <span id="date"></span>
       <a id="orig" target="_blank" rel="noopener">Open original</a></div>
+      <button id="share" type="button" aria-label="Share" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3M7.5 7.5 12 3l4.5 4.5M5 12v7.5h14V12"/></svg></button>
       <button id="fav" aria-pressed="false" aria-label="Favorite">&#9734;</button>
     </div>
   </div>
@@ -474,6 +481,7 @@ function render(){
   j.occurrences.forEach(function(o){if(seen[o.source])return;seen[o.source]=1;var s=document.createElement('span');s.className='badge';s.textContent=o.source;b.appendChild(s);b.appendChild(document.createTextNode(' '))});
   var first=j.occurrences.filter(function(o){return o.url})[0], a=$('orig');
   a.hidden=!first; if(first) a.href=first.url;
+  $('share').hidden=!SHARE||!shown;
   var f=favs[j.id]; $('fav').setAttribute('aria-pressed',f?'true':'false'); $('fav').innerHTML=f?'&#9733;':'&#9734;';
   $('card').scrollTop=0;
 }
@@ -481,6 +489,14 @@ function go(d){
   if(!view.length)return; pos=(pos+d+view.length)%view.length; shown=false; render();
   var b=$('body'); b.classList.remove('in-l','in-r'); void b.offsetWidth; b.classList.add(d>0?'in-r':'in-l');
 }
+// Share: the text only (setup, then punchline). Never the page link: it carries the key.
+var SHARE=true, toastT=0;
+function shareText(j){return j.setup+'\n'+j.punchline}
+function toast(m){var e=$('toast');e.textContent=m;e.hidden=false;clearTimeout(toastT);toastT=setTimeout(function(){e.hidden=true},1800)}
+function copyOld(t){var a=document.createElement('textarea'),ok=false;a.value=t;a.setAttribute('readonly','');a.style.position='fixed';a.style.opacity='0';document.body.appendChild(a);a.select();try{ok=document.execCommand('copy')}catch(e){}a.remove();toast(ok?'Copied':'Could not copy')}
+function copyText(t){if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(function(){toast('Copied')},function(){copyOld(t)});else copyOld(t)}
+function shareNow(){if(!view.length||!shown)return;var t=shareText(view[order[pos]]);
+  if(navigator.share)navigator.share({text:t}).catch(function(e){if(e&&e.name!=='AbortError')copyText(t)});else copyText(t)}
 function reveal(){ if(!view.length)return; shown=true; render(); try{navigator.vibrate&&navigator.vibrate(15)}catch(e){} }
 
 function wire(){
@@ -505,6 +521,7 @@ function wire(){
     }
   });
   $('listmode').onclick=function(){setList(!listMode)};
+  $('share').onclick=shareNow;
   $('fav').onclick=function(){
     if(!view.length)return; var j=view[order[pos]];
     if(favs[j.id]) delete favs[j.id]; else favs[j.id]=1;
@@ -551,5 +568,6 @@ if('serviceWorker' in navigator){ navigator.serviceWorker.register('sw.js').catc
 boot();
 })();
 </script>
+<div id="toast" role="status" aria-live="polite" hidden></div>
 </body>
 </html>
