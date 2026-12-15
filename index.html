@@ -93,6 +93,9 @@ h1{font:400 30px/1.1 var(--script);margin:0;flex:1;color:#fff4e0;white-space:now
 .badge.by{color:var(--cream)}
 .unck{font:12px/1 var(--typer,monospace);color:#7a6548;border:1px dashed #9c8a66;padding:3px 6px;border-radius:3px;white-space:nowrap}
 .item .d .unck{margin-left:6px}
+/* "new" marker: added since the last visit */
+.badge.new{color:#000;background:var(--gold)}
+.item .d .badge.new{display:inline-block;margin-right:7px;font-size:11px;padding:4px 7px}
 
 /* add-creator sheet */
 #sheet{position:fixed;inset:0;z-index:20;display:flex;align-items:flex-start;justify-content:center;overflow:auto;
@@ -142,7 +145,7 @@ h1{font:400 30px/1.1 var(--script);margin:0;flex:1;color:#fff4e0;white-space:now
 #share svg{width:21px;height:21px}
 #share:active{transform:scale(.88)}
 #share:not([hidden])+#fav{margin-left:0}
-#toast{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom) + 92px);transform:translateX(-50%);z-index:30;padding:10px 18px;border-radius:999px;background:#000;color:var(--cream);font:15px/1.2 var(--type);box-shadow:0 0 0 2px #6b6b6b,0 6px 18px rgba(0,0,0,.5);pointer-events:none}
+#toast{position:fixed;left:50%;white-space:nowrap;max-width:calc(100vw - 32px);overflow:hidden;text-overflow:ellipsis;bottom:calc(env(safe-area-inset-bottom) + 92px);transform:translateX(-50%);z-index:30;padding:10px 18px;border-radius:999px;background:#000;color:var(--cream);font:15px/1.2 var(--type);box-shadow:0 0 0 2px #6b6b6b,0 6px 18px rgba(0,0,0,.5);pointer-events:none}
 @media (max-width:400px){#meta{gap:7px} #date{font-size:12px} #orig{font-size:13px}}
 .item .d{display:block;margin-top:4px;font:12px var(--typer,monospace);color:#7a6548}
 .badge{font:12px/1 var(--punch);letter-spacing:.12em;text-transform:uppercase;color:var(--gold);background:#000;padding:5px 9px;transform:skewX(-10deg)}
@@ -324,6 +327,24 @@ function typeCounts(){
   ['all','q','s'].forEach(function(x){$(x==='all'?'t-all':'t-'+x).querySelector('small').textContent=n[x]});
 }
 function hid(j){var s=j.rid||(j.setup+'\u0001'+j.punchline),h=2166136261;for(var i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)}return (h>>>0).toString(36)}
+// "New" marker: an entry that was not in the app at the last visit stays marked for a day.
+// SEENK holds every id the app has shown; NEWK maps a new id to when it first appeared.
+var SEENK='pp.seen', NEWK='pp.new', NEW_MS=864e5, fresh={}, nFreshNow=0;
+function markNew(now){
+  var ids=jokes.map(function(j){return j.id}), seen=null, nw=null, had={}, have={};
+  try{seen=JSON.parse(load(SEENK)||'null')}catch(e){}
+  try{nw=JSON.parse(load(NEWK)||'null')}catch(e){}
+  if(!nw||typeof nw!=='object'||Array.isArray(nw)) nw={};
+  ids.forEach(function(i){have[i]=1});
+  fresh={}; nFreshNow=0;
+  if(Array.isArray(seen)&&seen.length){  // first visit ever: nothing is new
+    seen.forEach(function(i){had[i]=1});
+    ids.forEach(function(i){if(!had[i]){nw[i]=now;nFreshNow++}});
+  }
+  Object.keys(nw).forEach(function(i){if(!have[i]||!(now-nw[i]<NEW_MS)) delete nw[i]; else fresh[i]=1});
+  store(NEWK,JSON.stringify(nw)); store(SEENK,JSON.stringify(ids));
+}
+function newTag(){var s=document.createElement('span'); s.className='badge new'; s.textContent='new'; s.setAttribute('aria-label','New since your last visit'); return s}
 function loadFavs(){try{favs=JSON.parse(load(FAVK)||'{}')||{}}catch(e){favs={}}}
 function saveFavs(){store(FAVK,JSON.stringify(favs))}
 
@@ -439,7 +460,8 @@ function renderList(){
     var q=document.createElement('p'); q.className='p'; q.textContent=j.punchline;
     t.appendChild(s); t.appendChild(q);
     var dl=[j.date?fmtDate(j.date):'', likesTxt(j), multi?authName(j):''].filter(Boolean).join(' · ');
-    if(dl||j.audited===false){var dd=document.createElement('span'); dd.className='d'; dd.textContent=dl;
+    if(dl||j.audited===false||fresh[j.id]){var dd=document.createElement('span'); dd.className='d'; dd.textContent=dl;
+      if(fresh[j.id]) dd.insertBefore(newTag(),dd.firstChild);
       if(j.audited===false) dd.appendChild(uncheckedTag());
       t.appendChild(dd)}
     var st=document.createElement('button'); st.className='star'; st.setAttribute('aria-label','Favorite');
@@ -477,6 +499,7 @@ function render(){
   $('date').textContent=[j.date?fmtDate(j.date):'', likesTxt(j)].filter(Boolean).join(' · ');
   byline(j,$('byline'));
   var b=$('badges'); b.textContent='';
+  if(fresh[j.id]){b.appendChild(newTag()); b.appendChild(document.createTextNode(' '))}
   var seen={};
   j.occurrences.forEach(function(o){if(seen[o.source])return;seen[o.source]=1;var s=document.createElement('span');s.className='badge';s.textContent=o.source;b.appendChild(s);b.appendChild(document.createTextNode(' '))});
   var first=j.occurrences.filter(function(o){return o.url})[0], a=$('orig');
@@ -492,7 +515,7 @@ function go(d){
 // Share: the text only (setup, then punchline). Never the page link: it carries the key.
 var SHARE=true, toastT=0;
 function shareText(j){return j.setup+'\n'+j.punchline}
-function toast(m){var e=$('toast');e.textContent=m;e.hidden=false;clearTimeout(toastT);toastT=setTimeout(function(){e.hidden=true},1800)}
+function toast(m,ms){var e=$('toast');e.textContent=m;e.hidden=false;clearTimeout(toastT);toastT=setTimeout(function(){e.hidden=true},ms||1800)}
 function copyOld(t){var a=document.createElement('textarea'),ok=false;a.value=t;a.setAttribute('readonly','');a.style.position='fixed';a.style.opacity='0';document.body.appendChild(a);a.select();try{ok=document.execCommand('copy')}catch(e){}a.remove();toast(ok?'Copied':'Could not copy')}
 function copyText(t){if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(function(){toast('Copied')},function(){copyOld(t)});else copyOld(t)}
 function shareNow(){if(!view.length||!shown)return;var t=shareText(view[order[pos]]);
@@ -558,10 +581,11 @@ async function boot(){
     return j});
   var so=load(ORDK); if(so==='old'||so==='shuf'||so==='new'||so==='likes'){sortMode=so}
   $('order').setAttribute('data-order',sortMode); $('ordersel').setAttribute('aria-label',ORDARIA[sortMode]); $('orderlbl').textContent=ORDLBL[sortMode]; $('ordersel').value=sortMode;
-  loadFavs(); wire(); initAuthors();
+  loadFavs(); markNew(Date.now()); wire(); initAuthors();
   $('app').hidden=false;
   var st=load(TYPEK); if(st==='q'||st==='s') setType(st); else rebuild(false);
   if(load(LISTK)==='1') setList(true);
+  if(nFreshNow) toast(nFreshNow+(nFreshNow===1?' new joke':' new jokes')+' since last visit',3200);
 }
 window.addEventListener('hashchange',function(){ if(location.hash.indexOf('#k=')===0) location.reload() });
 if('serviceWorker' in navigator){ navigator.serviceWorker.register('sw.js').catch(function(){}) }
