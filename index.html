@@ -50,6 +50,7 @@ h1{font:400 30px/1.1 var(--script);margin:0;flex:1;color:#fff4e0;white-space:now
 #counter{font:13px/1 var(--type);color:var(--gold);background:#000;padding:7px 12px;transform:skewX(-10deg);box-shadow:3px 3px 0 var(--p5);
   font-variant-numeric:tabular-nums;white-space:nowrap}
 
+#potd{flex:none;min-height:40px;width:44px;padding:0}
 .row{margin:8px 0 10px}
 #search{display:block;width:100%;min-width:0;font:16px/1.2 var(--type);padding:0 14px 0 42px;height:46px;border-radius:10px;border:2px solid #444;
   background:#f6ecd6 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23111' stroke-width='2.4' stroke-linecap='round'%3E%3Ccircle cx='10.5' cy='10.5' r='6.5'/%3E%3Cpath d='M15.5 15.5 21 21'/%3E%3C/svg%3E") no-repeat 12px 50%/20px;
@@ -84,10 +85,11 @@ h1{font:400 30px/1.1 var(--script);margin:0;flex:1;color:#fff4e0;white-space:now
 .crow.solo #addbtn{flex:1}
 /* byline row inside the card meta: creator name and the unchecked tag */
 #facts{display:contents}
-#meta.by{display:grid;grid-template-columns:1fr auto auto;gap:6px 10px}
+#meta.by{display:grid;grid-template-columns:1fr auto auto auto;gap:6px 10px}
 #meta.by #byline{grid-column:1;grid-row:1;min-width:0}
-#meta.by #share{grid-column:2;grid-row:1}
-#meta.by #fav{grid-column:3;grid-row:1}
+#meta.by #hide{grid-column:2;grid-row:1}
+#meta.by #share{grid-column:3;grid-row:1}
+#meta.by #fav{grid-column:4;grid-row:1}
 #meta.by #facts{grid-column:1/-1;grid-row:2;display:flex;align-items:center;gap:7px 10px;flex-wrap:wrap}
 #byline{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .badge.by{color:var(--cream)}
@@ -95,7 +97,8 @@ h1{font:400 30px/1.1 var(--script);margin:0;flex:1;color:#fff4e0;white-space:now
 .item .d .unck{margin-left:6px}
 /* "new" marker: added since the last visit */
 .badge.new{color:#000;background:var(--gold)}
-.item .d .badge.new{display:inline-block;margin-right:7px;font-size:11px;padding:4px 7px}
+.badge.sent{color:var(--mint)}
+.item .d .badge.new,.item .d .badge.sent{display:inline-block;margin-right:7px;font-size:11px;padding:4px 7px}
 
 /* add-creator sheet */
 #sheet{position:fixed;inset:0;z-index:20;display:flex;align-items:flex-start;justify-content:center;overflow:auto;
@@ -145,6 +148,17 @@ h1{font:400 30px/1.1 var(--script);margin:0;flex:1;color:#fff4e0;white-space:now
 #share svg{width:21px;height:21px}
 #share:active{transform:scale(.88)}
 #share:not([hidden])+#fav{margin-left:0}
+#hide{flex:none;margin-left:auto;width:44px;height:44px;border:0;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;color:var(--cream);background:#000;box-shadow:0 0 0 2px #6b6b6b;cursor:pointer;padding:0}
+#hide svg{width:21px;height:21px}
+#hide:active{transform:scale(.88)}
+#hide:not([hidden])+#share,#hide:not([hidden])~#fav{margin-left:0}
+.rowact{display:flex;flex-direction:column;align-items:center;gap:2px}
+.item .hidebtn{width:44px;height:36px;border:0;background:none;color:#6b4a3a;display:inline-flex;align-items:center;justify-content:center;padding:0}
+.item .hidebtn svg{width:19px;height:19px}
+.showhid{min-height:44px;margin-top:6px;padding:0 14px;background:none;border:0;color:inherit;font:14px var(--type);text-decoration:underline;text-underline-offset:3px;opacity:.85;cursor:pointer}
+.listfoot{text-align:center;padding:4px 0 8px;color:var(--cream)}
+#toast.act{pointer-events:auto}
+#toast button{margin:-8px -12px -8px 10px;min-height:40px;padding:0 14px;border:0;background:none;color:var(--gold);font:inherit;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
 #toast{position:fixed;left:50%;white-space:nowrap;max-width:calc(100vw - 32px);overflow:hidden;text-overflow:ellipsis;bottom:calc(env(safe-area-inset-bottom) + 92px);transform:translateX(-50%);z-index:30;padding:10px 18px;border-radius:999px;background:#000;color:var(--cream);font:15px/1.2 var(--type);box-shadow:0 0 0 2px #6b6b6b,0 6px 18px rgba(0,0,0,.5);pointer-events:none}
 @media (max-width:400px){#meta{gap:7px} #date{font-size:12px} #orig{font-size:13px}}
 .item .d{display:block;margin-top:4px;font:12px var(--typer,monospace);color:#7a6548}
@@ -209,7 +223,7 @@ h1{font:400 30px/1.1 var(--script);margin:0;flex:1;color:#fff4e0;white-space:now
 <body>
 <div id="needlink" hidden>This app needs its link</div>
 <div id="app" hidden>
-  <header><h1>Pocket Puns</h1><span id="counter" aria-live="polite"></span></header>
+  <header><h1>Pocket Puns</h1><button id="potd" class="chip" aria-label="Pick of the day" title="Pick of the day"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M18.7 5.3l-2.1 2.1M7.4 16.6l-2.1 2.1"/></svg></button><span id="counter" aria-live="polite"></span></header>
   <div class="row">
     <input id="search" type="search" placeholder="Search jokes" autocomplete="off" aria-label="Search jokes" enterkeyhint="search">
   </div>
@@ -229,7 +243,7 @@ h1{font:400 30px/1.1 var(--script);margin:0;flex:1;color:#fff4e0;white-space:now
   </div>
   <div id="list" hidden></div>
   <div id="card">
-    <div id="empty" hidden><b class="et"></b><span class="es"></span><button class="clearbtn" type="button"></button></div>
+    <div id="empty" hidden><b class="et"></b><span class="es"></span><button class="clearbtn" type="button"></button><button class="showhid" type="button" hidden></button></div>
     <div id="body">
       <p id="setup"></p>
       <p id="punch" hidden></p>
@@ -240,6 +254,7 @@ h1{font:400 30px/1.1 var(--script);margin:0;flex:1;color:#fff4e0;white-space:now
       <div id="facts"><span id="badges"></span>
       <span id="date"></span>
       <a id="orig" target="_blank" rel="noopener">Open original</a></div>
+      <button id="hide" type="button" aria-label="Hide this joke" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3l18 18M10.6 10.6a2 2 0 0 0 2.8 2.8M9.9 5.1A9.6 9.6 0 0 1 12 5c5 0 8.5 4.2 9.5 7a11 11 0 0 1-2.6 3.8M6.2 6.2A11 11 0 0 0 2.5 12c1 2.8 4.5 7 9.5 7a9.5 9.5 0 0 0 4-.9"/></svg></button>
       <button id="share" type="button" aria-label="Share" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3M7.5 7.5 12 3l4.5 4.5M5 12v7.5h14V12"/></svg></button>
       <button id="fav" aria-pressed="false" aria-label="Favorite">&#9734;</button>
     </div>
@@ -323,13 +338,20 @@ function setType(t){
   rebuild(false);
 }
 function typeCounts(){
-  var n={all:0,q:0,s:0}; jokes.forEach(function(j){if(jauthor!=='*'&&j.au!==jauthor)return; n.all++;n[j.type]++});
+  var n={all:0,q:0,s:0}; jokes.forEach(function(j){if(hideMap[j.id]||jauthor!=='*'&&j.au!==jauthor)return; n.all++;n[j.type]++});
   ['all','q','s'].forEach(function(x){$(x==='all'?'t-all':'t-'+x).querySelector('small').textContent=n[x]});
 }
 function hid(j){var s=j.rid||(j.setup+'\u0001'+j.punchline),h=2166136261;for(var i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)}return (h>>>0).toString(36)}
 // "New" marker: an entry that was not in the app at the last visit stays marked for a day.
 // SEENK holds every id the app has shown; NEWK maps a new id to when it first appeared.
 var SEENK='pp.seen', NEWK='pp.new', NEW_MS=864e5, fresh={}, nFreshNow=0;
+// Resume: POSK holds the id of the card on screen, so the next visit can open on it.
+var POSK='pp.pos';
+// "Not for me": hidden ids (id -> time) and "sent" ids (id -> time of the share). Ids and times only.
+var HIDK='pp.hid', SENTK='pp.sent', hideMap={}, sent={}, undoU=null;
+function readMap(k){var m=null;try{m=JSON.parse(load(k)||'null')}catch(e){} return m&&typeof m==='object'&&!Array.isArray(m)?m:{}}
+function loadMaps(){hideMap=readMap(HIDK); sent=readMap(SENTK)}
+function nHid(){var n=0;jokes.forEach(function(j){if(hideMap[j.id])n++});return n}
 function markNew(now){
   var ids=jokes.map(function(j){return j.id}), seen=null, nw=null, had={}, have={};
   try{seen=JSON.parse(load(SEENK)||'null')}catch(e){}
@@ -339,11 +361,33 @@ function markNew(now){
   fresh={}; nFreshNow=0;
   if(Array.isArray(seen)&&seen.length){  // first visit ever: nothing is new
     seen.forEach(function(i){had[i]=1});
-    ids.forEach(function(i){if(!had[i]){nw[i]=now;nFreshNow++}});
+    ids.forEach(function(i){if(!had[i]&&!hideMap[i]){nw[i]=now;nFreshNow++}});
   }
   Object.keys(nw).forEach(function(i){if(!have[i]||!(now-nw[i]<NEW_MS)) delete nw[i]; else fresh[i]=1});
   store(NEWK,JSON.stringify(nw)); store(SEENK,JSON.stringify(ids));
 }
+// Pick of the day: one entry per local date, the same all day (FNV hash of YYYY-MM-DD over the sorted ids).
+// Nothing is stored. Shown on any card that is today's pick.
+var potdK='', potdI='';
+function potdId(){
+  var d=new Date(), p2=function(n){return (n<10?'0':'')+n}, k=d.getFullYear()+'-'+p2(d.getMonth()+1)+'-'+p2(d.getDate());
+  if(k!==potdK){potdK=k; potdI='';
+    if(jokes.length){var ids=jokes.map(function(j){return j.id}).sort(), h=2166136261;
+      for(var i=0;i<k.length;i++){h^=k.charCodeAt(i);h=Math.imul(h,16777619)}
+      potdI=ids[(h>>>0)%ids.length]}}
+  return potdI;
+}
+function showPotd(){
+  var id=potdId(); if(!id) return;
+  var has=function(){return view.some(function(j){return j.id===id})};
+  if(!has()) clearFilters();
+  var vi=-1; view.forEach(function(j,i){if(vi<0&&j.id===id) vi=i});
+  if(vi<0) return;
+  pos=order.indexOf(vi); shown=false;
+  if(listMode) setList(false); else render();
+}
+function todayTag(){var s=document.createElement('span'); s.className='badge new'; s.id='todaytag'; s.textContent='today'; s.setAttribute('aria-label','Pick of the day'); return s}
+function sentTag(){var s=document.createElement('span'); s.className='badge sent'; s.textContent='sent'; s.setAttribute('aria-label','Sent'); return s}
 function newTag(){var s=document.createElement('span'); s.className='badge new'; s.textContent='new'; s.setAttribute('aria-label','New since your last visit'); return s}
 function loadFavs(){try{favs=JSON.parse(load(FAVK)||'{}')||{}}catch(e){favs={}}}
 function saveFavs(){store(FAVK,JSON.stringify(favs))}
@@ -352,6 +396,7 @@ function rebuild(keepCurrent){
   var cur=keepCurrent&&view.length?view[order[pos]]:null;
   var q=$('search').value.trim().toLowerCase();
   view=jokes.filter(function(j){
+    if(hideMap[j.id]) return false;
     if(favOnly&&!favs[j.id]) return false;
     if(jtype!=='all'&&j.type!==jtype) return false;
     if(jauthor!=='*'&&j.au!==jauthor) return false;
@@ -434,6 +479,7 @@ function submitHandle(){
   closeSheet();
 }
 function emptyMsg(){
+  if(jokes.length&&jokes.length-nHid()===0) return ['Nothing here','Every joke is hidden.',''];
   if(favOnly&&!$('search').value.trim()) return ['No favourites yet','Tap the star on a joke to keep it here.','Show all jokes'];
   return ['No jokes match','Try a different word.',($('search').value.trim()?'Clear search':'Show all jokes')];
 }
@@ -444,13 +490,36 @@ function shuf(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i
 
 // List view: every joke in the current order (search, faves and shuffle apply),
 // punchline shown, star per row; tapping a row opens it as a card.
+var HIDE_ICON='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3l18 18M10.6 10.6a2 2 0 0 0 2.8 2.8M9.9 5.1A9.6 9.6 0 0 1 12 5c5 0 8.5 4.2 9.5 7a11 11 0 0 1-2.6 3.8M6.2 6.2A11 11 0 0 0 2.5 12c1 2.8 4.5 7 9.5 7a9.5 9.5 0 0 0 4-.9"/></svg>';
+function nVis(){return jokes.length-nHid()}
+function showHidBtn(){var b=document.createElement('button'); b.className='showhid'; b.type='button'; b.textContent='Show hidden ('+nHid()+')'; b.onclick=showHidden; return b}
+function showHidden(){hideMap={}; store(HIDK,'{}'); undoU=null; $('toast').hidden=true; rebuild(false)}
+// Hide the entry at position p of the current order; Undo puts it back at the same place.
+function hideAt(p){
+  var vi=order[p]; if(vi==null) return; var j=view[vi];
+  hideMap[j.id]=Date.now(); store(HIDK,JSON.stringify(hideMap));
+  view.splice(vi,1); order.splice(p,1); order=order.map(function(i){return i>vi?i-1:i});
+  undoU={j:j,vi:vi,p:p,view:view};
+  var top=$('list').scrollTop; if(pos>=order.length) pos=Math.max(0,order.length-1);
+  shown=false; render(); if(listMode) $('list').scrollTop=top;
+  toast('Hidden',5000,{label:'Undo',fn:undoHide});
+}
+function undoHide(){
+  var u=undoU; undoU=null; $('toast').hidden=true; if(!u) return;
+  delete hideMap[u.j.id]; store(HIDK,JSON.stringify(hideMap));
+  if(view===u.view){
+    var top=$('list').scrollTop;
+    order=order.map(function(i){return i>=u.vi?i+1:i}); order.splice(Math.min(u.p,order.length),0,u.vi); view.splice(u.vi,0,u.j);
+    pos=Math.min(u.p,order.length-1); shown=false; render(); if(listMode) $('list').scrollTop=top;
+  } else rebuild(false);
+}
 function renderList(){
   var L=$('list'); L.textContent='';
   if(!view.length){var m=emptyMsg(),e=document.createElement('div');e.id='listempty';
     var t=document.createElement('b');t.className='et';t.textContent=m[0];
     var u=document.createElement('span');u.className='es';u.textContent=m[1];
     var c=document.createElement('button');c.className='clearbtn';c.type='button';c.textContent=m[2];c.onclick=clearFilters;
-    e.appendChild(t);e.appendChild(u);e.appendChild(c);L.appendChild(e);return}
+    e.appendChild(t);e.appendChild(u);if(m[2])e.appendChild(c);if(nHid())e.appendChild(showHidBtn());L.appendChild(e);return}
   var frag=document.createDocumentFragment();
   order.forEach(function(vi,p){
     var j=view[vi], row=document.createElement('div'); row.className='item'; row.setAttribute('data-pos',p);
@@ -460,7 +529,8 @@ function renderList(){
     var q=document.createElement('p'); q.className='p'; q.textContent=j.punchline;
     t.appendChild(s); t.appendChild(q);
     var dl=[j.date?fmtDate(j.date):'', likesTxt(j), multi?authName(j):''].filter(Boolean).join(' · ');
-    if(dl||j.audited===false||fresh[j.id]){var dd=document.createElement('span'); dd.className='d'; dd.textContent=dl;
+    if(dl||j.audited===false||fresh[j.id]||sent[j.id]){var dd=document.createElement('span'); dd.className='d'; dd.textContent=dl;
+      if(sent[j.id]) dd.insertBefore(sentTag(),dd.firstChild);
       if(fresh[j.id]) dd.insertBefore(newTag(),dd.firstChild);
       if(j.audited===false) dd.appendChild(uncheckedTag());
       t.appendChild(dd)}
@@ -470,10 +540,14 @@ function renderList(){
       if(favs[j.id]) delete favs[j.id]; else favs[j.id]=1; saveFavs();
       if(favOnly&&!favs[j.id]){var top=L.scrollTop;rebuild(false);L.scrollTop=top}
       else {st.setAttribute('aria-pressed',favs[j.id]?'true':'false');st.innerHTML=favs[j.id]?'&#9733;':'&#9734;'}};
+    var hb=document.createElement('button'); hb.className='hidebtn'; hb.type='button'; hb.setAttribute('aria-label','Hide this joke'); hb.innerHTML=HIDE_ICON;
+    hb.onclick=function(ev){ev.stopPropagation();hideAt(p)};
+    var ra=document.createElement('div'); ra.className='rowact'; ra.appendChild(st); ra.appendChild(hb);
     row.onclick=function(){pos=p;shown=true;setList(false)};
-    row.appendChild(sl); row.appendChild(t); row.appendChild(st); frag.appendChild(row);
+    row.appendChild(sl); row.appendChild(t); row.appendChild(ra); frag.appendChild(row);
   });
   L.appendChild(frag);
+  if(nHid()){var ft=document.createElement('div'); ft.className='listfoot'; ft.appendChild(showHidBtn()); L.appendChild(ft)}
 }
 function setList(on){
   listMode=on; store(LISTK,on?'1':'0');
@@ -484,7 +558,7 @@ function setList(on){
 }
 function render(){
   if(listMode){
-    $('counter').textContent=view.length+(view.length!==jokes.length?' of '+jokes.length:'')+' jokes';
+    $('counter').textContent=view.length+(view.length!==nVis()?' of '+nVis():'')+' jokes';
     renderList(); return;
   }
   var has=view.length>0;
@@ -492,19 +566,21 @@ function render(){
   $('prev').disabled=$('next').disabled=!has;
   if(!has){
     var m=emptyMsg(); $('empty').querySelector('.et').textContent=m[0]; $('empty').querySelector('.es').textContent=m[1]; $('empty').querySelector('.clearbtn').textContent=m[2];
-    $('counter').textContent='0 of '+jokes.length;return}
-  var j=view[order[pos]];
+    $('counter').textContent='0 of '+nVis();var sh=$('empty').querySelector('.showhid'),cb=$('empty').querySelector('.clearbtn');cb.hidden=!m[2];sh.hidden=!nHid();sh.textContent='Show hidden ('+nHid()+')';return}
+  var j=view[order[pos]]; store(POSK,j.id);
   $('setup').textContent=j.setup; $('punch').textContent=j.punchline; $('punch').hidden=!shown;
-  $('counter').textContent=(pos+1)+' of '+view.length+(view.length!==jokes.length?' (of '+jokes.length+')':'');
+  $('counter').textContent=(pos+1)+' of '+view.length+(view.length!==nVis()?' (of '+nVis()+')':'');
   $('date').textContent=[j.date?fmtDate(j.date):'', likesTxt(j)].filter(Boolean).join(' · ');
   byline(j,$('byline'));
   var b=$('badges'); b.textContent='';
+  if(j.id===potdId()){b.appendChild(todayTag()); b.appendChild(document.createTextNode(' '))}
+  if(sent[j.id]){b.appendChild(sentTag()); b.appendChild(document.createTextNode(' '))}
   if(fresh[j.id]){b.appendChild(newTag()); b.appendChild(document.createTextNode(' '))}
   var seen={};
   j.occurrences.forEach(function(o){if(seen[o.source])return;seen[o.source]=1;var s=document.createElement('span');s.className='badge';s.textContent=o.source;b.appendChild(s);b.appendChild(document.createTextNode(' '))});
   var first=j.occurrences.filter(function(o){return o.url})[0], a=$('orig');
   a.hidden=!first; if(first) a.href=first.url;
-  $('share').hidden=!SHARE||!shown;
+  $('share').hidden=!SHARE||!shown; $('hide').hidden=!shown;
   var f=favs[j.id]; $('fav').setAttribute('aria-pressed',f?'true':'false'); $('fav').innerHTML=f?'&#9733;':'&#9734;';
   $('card').scrollTop=0;
 }
@@ -515,11 +591,14 @@ function go(d){
 // Share: the text only (setup, then punchline). Never the page link: it carries the key.
 var SHARE=true, toastT=0;
 function shareText(j){return j.setup+'\n'+j.punchline}
-function toast(m,ms){var e=$('toast');e.textContent=m;e.hidden=false;clearTimeout(toastT);toastT=setTimeout(function(){e.hidden=true},ms||1800)}
-function copyOld(t){var a=document.createElement('textarea'),ok=false;a.value=t;a.setAttribute('readonly','');a.style.position='fixed';a.style.opacity='0';document.body.appendChild(a);a.select();try{ok=document.execCommand('copy')}catch(e){}a.remove();toast(ok?'Copied':'Could not copy')}
-function copyText(t){if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(function(){toast('Copied')},function(){copyOld(t)});else copyOld(t)}
-function shareNow(){if(!view.length||!shown)return;var t=shareText(view[order[pos]]);
-  if(navigator.share)navigator.share({text:t}).catch(function(e){if(e&&e.name!=='AbortError')copyText(t)});else copyText(t)}
+function toast(m,ms,act){var e=$('toast');e.textContent=m;e.className=act?'act':'';
+  if(act){var b=document.createElement('button');b.type='button';b.textContent=act.label;b.onclick=act.fn;e.appendChild(b)}
+  e.hidden=false;clearTimeout(toastT);toastT=setTimeout(function(){e.hidden=true},ms||1800)}
+function markSent(j){if(!j)return; sent[j.id]=Date.now(); store(SENTK,JSON.stringify(sent)); render()}
+function copyOld(t,j){var a=document.createElement('textarea'),ok=false;a.value=t;a.setAttribute('readonly','');a.style.position='fixed';a.style.opacity='0';document.body.appendChild(a);a.select();try{ok=document.execCommand('copy')}catch(e){}a.remove();toast(ok?'Copied':'Could not copy'); if(ok) markSent(j)}
+function copyText(t,j){if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(function(){toast('Copied');markSent(j)},function(){copyOld(t,j)});else copyOld(t,j)}
+function shareNow(){if(!view.length||!shown)return;var j=view[order[pos]],t=shareText(j);
+  if(navigator.share)navigator.share({text:t}).then(function(){markSent(j)},function(e){if(e&&e.name!=='AbortError')copyText(t,j)});else copyText(t,j)}
 function reveal(){ if(!view.length)return; shown=true; render(); try{navigator.vibrate&&navigator.vibrate(15)}catch(e){} }
 
 function wire(){
@@ -544,19 +623,32 @@ function wire(){
     }
   });
   $('listmode').onclick=function(){setList(!listMode)};
+  $('potd').onclick=showPotd;
   $('share').onclick=shareNow;
+  $('hide').onclick=function(){if(view.length&&shown) hideAt(pos)};
+  $('empty').querySelector('.showhid').onclick=showHidden;
   $('fav').onclick=function(){
     if(!view.length)return; var j=view[order[pos]];
     if(favs[j.id]) delete favs[j.id]; else favs[j.id]=1;
     saveFavs();
     if(favOnly&&!favs[j.id]) rebuild(false); else render();
   };
-  var x0=null,y0=null,card=$('card');
+  var x0=null,y0=null,swipedAt=0,card=$('card');
   card.addEventListener('touchstart',function(e){var t=e.changedTouches[0];x0=t.clientX;y0=t.clientY},{passive:true});
   card.addEventListener('touchend',function(e){
     if(x0==null)return; var t=e.changedTouches[0],dx=t.clientX-x0,dy=t.clientY-y0; x0=null;
-    if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy)*1.5) go(dx<0?1:-1);
+    if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy)*1.5){
+      swipedAt=Date.now();
+      // Toward next on a hidden punchline reveals it first; the next swipe advances. Back always goes back.
+      if(dx<0){ if(view.length&&!shown) reveal(); else go(1) } else go(-1);
+    }
   },{passive:true});
+  // Tap the card text to reveal (buttons and links keep their own jobs). A swipe never also counts as a tap.
+  card.addEventListener('click',function(e){
+    if(shown||!view.length||Date.now()-swipedAt<400)return;
+    var t=e.target; if(!t||!t.closest||t.closest('button,a'))return;
+    if($('body').contains(t)) reveal();
+  });
   document.addEventListener('keydown',function(e){
     if(!$('sheet').hidden){if(e.key==='Escape')closeSheet();return}
     if(e.target&&e.target.id==='search')return;
@@ -581,9 +673,15 @@ async function boot(){
     return j});
   var so=load(ORDK); if(so==='old'||so==='shuf'||so==='new'||so==='likes'){sortMode=so}
   $('order').setAttribute('data-order',sortMode); $('ordersel').setAttribute('aria-label',ORDARIA[sortMode]); $('orderlbl').textContent=ORDLBL[sortMode]; $('ordersel').value=sortMode;
-  loadFavs(); markNew(Date.now()); wire(); initAuthors();
+  loadFavs(); loadMaps(); markNew(Date.now()); wire(); initAuthors();
   $('app').hidden=false;
+  var resumeId=load(POSK);
   var st=load(TYPEK); if(st==='q'||st==='s') setType(st); else rebuild(false);
+  // Resume on the last card for the ordered views; shuffle starts fresh; new jokes mean start at the top.
+  if(resumeId&&sortMode!=='shuf'&&!nFreshNow&&load(LISTK)!=='1'){
+    var vi=-1; view.forEach(function(j,i){if(j.id===resumeId)vi=i});
+    if(vi>=0){pos=order.indexOf(vi); if(pos<0)pos=0; render()}
+  }
   if(load(LISTK)==='1') setList(true);
   if(nFreshNow) toast(nFreshNow+(nFreshNow===1?' new joke':' new jokes')+' since last visit',3200);
 }
