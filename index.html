@@ -13,9 +13,13 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#120a0b">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Anton&family=Pacifico&family=Special+Elite&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<link rel="preload" href="anton.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+/* Fonts are served from this site (Anton and Pacifico: SIL Open Font License; Special Elite: Apache 2.0; see FONT-LICENSES.txt): no request leaves the app. */
+@font-face{font-family:'Anton';font-style:normal;font-weight:400;font-display:swap;src:url(anton.woff2) format('woff2')}
+@font-face{font-family:'Pacifico';font-style:normal;font-weight:400;font-display:swap;src:url(pacifico.woff2) format('woff2')}
+@font-face{font-family:'Special Elite';font-style:normal;font-weight:400;font-display:swap;src:url(special-elite.woff2) format('woff2')}
+</style>
 <style>
 :root{
   --cherry:#e0242f; --p5:#e5191c; --cream:#f6ecd6; --paper:#f3e6c8; --gold:#f2c14e; --mint:#7fd1c4; --night:#120a0b; --ink:#1a1a1a;
