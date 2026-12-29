@@ -132,6 +132,10 @@ h1{font:400 30px/1.1 var(--script);margin:0;flex:1;color:#fff4e0;white-space:now
   transform:rotate(-2deg);box-shadow:6px 6px 0 #000;white-space:pre-wrap;overflow-wrap:anywhere}
 #punch::before{content:'PUNCHLINE';position:absolute;left:-6px;top:-14px;font:12px/1 var(--punch);letter-spacing:.16em;color:#000;background:var(--gold);padding:4px 10px;transform:skewX(-12deg) rotate(-2deg)}
 #punch:not([hidden]){animation:slam .45s cubic-bezier(.2,1.5,.4,1) both}
+/* text size: one button on the card, two sizes, for the card and the list */
+#size{position:absolute;top:12px;right:12px;z-index:1;width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;font:20px/1 var(--type);color:#5c4a33}
+#size span{display:flex;align-items:center;justify-content:center;width:34px;height:34px;border:2px solid #b9a477;border-radius:50%}
+#size[aria-pressed=true] span{background:#000;border-color:#000;color:var(--gold)}
 #reveal{margin-top:auto;align-self:stretch;flex:none;min-height:62px;font:25px/1 var(--punch);letter-spacing:.07em;color:#fff;background:var(--p5);
   clip-path:polygon(2% 0,100% 7%,97% 100%,0 93%);padding:14px 10px;transition:transform .08s;animation:nudge 2.4s ease-in-out infinite}
 #reveal:active{transform:scale(.97) rotate(-1deg)}
@@ -219,6 +223,10 @@ h1{font:400 30px/1.1 var(--script);margin:0;flex:1;color:#fff4e0;white-space:now
   #card{padding:22px 16px 12px} #setup{font-size:22px} #punch{font-size:25px;margin-top:26px}
   #nav{padding-top:12px} #nav button{min-height:54px}
 }
+body.big #setup{font-size:33px} body.big #punch{font-size:34px}
+body.big .item .s{font-size:22px} body.big .item .p{font-size:23px}
+@media (min-width:600px){body.big #setup{font-size:38px} body.big #punch{font-size:42px} body.big .item .s{font-size:24px} body.big .item .p{font-size:26px}}
+@media (max-height:700px){body.big #setup{font-size:29px} body.big #punch{font-size:32px}}
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important}
 }
@@ -252,6 +260,7 @@ h1{font:400 30px/1.1 var(--script);margin:0;flex:1;color:#fff4e0;white-space:now
       <p id="setup"></p>
       <p id="punch" hidden></p>
     </div>
+    <button id="size" type="button" aria-pressed="false" aria-label="Larger text" title="Larger text"><span aria-hidden="true">A</span></button>
     <button id="reveal" class="primary">Tap for the punchline</button>
     <div id="meta" hidden>
       <div id="byline" hidden></div>
@@ -393,6 +402,9 @@ function showPotd(){
 function todayTag(){var s=document.createElement('span'); s.className='badge new'; s.id='todaytag'; s.textContent='today'; s.setAttribute('aria-label','Pick of the day'); return s}
 function sentTag(){var s=document.createElement('span'); s.className='badge sent'; s.textContent='sent'; s.setAttribute('aria-label','Sent'); return s}
 function newTag(){var s=document.createElement('span'); s.className='badge new'; s.textContent='new'; s.setAttribute('aria-label','New since your last visit'); return s}
+// Text size: '1' in SIZEK means larger text on the card and in the list.
+var SIZEK='pp.size';
+function setBig(on){document.body.classList.toggle('big',on); $('size').setAttribute('aria-pressed',on?'true':'false')}
 function loadFavs(){try{favs=JSON.parse(load(FAVK)||'{}')||{}}catch(e){favs={}}}
 function saveFavs(){store(FAVK,JSON.stringify(favs))}
 
@@ -566,7 +578,7 @@ function render(){
     renderList(); return;
   }
   var has=view.length>0;
-  $('empty').hidden=has; $('body').hidden=!has; $('reveal').hidden=!has||shown; $('meta').hidden=!has;
+  $('empty').hidden=has; $('body').hidden=!has; $('reveal').hidden=!has||shown; $('meta').hidden=!has; $('size').hidden=!has;
   $('prev').disabled=$('next').disabled=!has;
   if(!has){
     var m=emptyMsg(); $('empty').querySelector('.et').textContent=m[0]; $('empty').querySelector('.es').textContent=m[1]; $('empty').querySelector('.clearbtn').textContent=m[2];
@@ -628,6 +640,7 @@ function wire(){
   });
   $('listmode').onclick=function(){setList(!listMode)};
   $('potd').onclick=showPotd;
+  $('size').onclick=function(){var on=!document.body.classList.contains('big'); store(SIZEK,on?'1':'0'); setBig(on)};
   $('share').onclick=shareNow;
   $('hide').onclick=function(){if(view.length&&shown) hideAt(pos)};
   $('empty').querySelector('.showhid').onclick=showHidden;
@@ -677,7 +690,7 @@ async function boot(){
     return j});
   var so=load(ORDK); if(so==='old'||so==='shuf'||so==='new'||so==='likes'){sortMode=so}
   $('order').setAttribute('data-order',sortMode); $('ordersel').setAttribute('aria-label',ORDARIA[sortMode]); $('orderlbl').textContent=ORDLBL[sortMode]; $('ordersel').value=sortMode;
-  loadFavs(); loadMaps(); markNew(Date.now()); wire(); initAuthors();
+  setBig(load(SIZEK)==='1'); loadFavs(); loadMaps(); markNew(Date.now()); wire(); initAuthors();
   $('app').hidden=false;
   var resumeId=load(POSK);
   var st=load(TYPEK); if(st==='q'||st==='s') setType(st); else rebuild(false);
