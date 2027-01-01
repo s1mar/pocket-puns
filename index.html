@@ -147,7 +147,7 @@ h1{font:400 30px/1.1 var(--script);margin:0;flex:1;color:#fff4e0;white-space:now
 #order svg.caret{display:block;width:12px;height:12px;margin-left:-3px;opacity:.85}
 /* the native picker covers the whole chip, invisible: one tap opens the phone's own chooser */
 #ordersel{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;font-size:16px;border:0;-webkit-appearance:none;appearance:none;transform:none}
-#order[data-order=new] .o-new,#order[data-order=old] .o-old,#order[data-order=shuf] .o-shuf,#order[data-order=likes] .o-likes{display:block}
+#order[data-order=new] .o-new,#order[data-order=old] .o-old,#order[data-order=shuf] .o-shuf,#order[data-order=likes] .o-likes,#order[data-order=un] .o-un{display:block}
 #order[data-order=shuf]{background:var(--p5);box-shadow:3px 3px 0 #000}
 #date{font:13px var(--typer,monospace);color:#5c4a33;white-space:nowrap}
 #orig{white-space:nowrap}
@@ -241,7 +241,7 @@ body.big .item .s{font-size:22px} body.big .item .p{font-size:23px}
   </div>
   <div class="chips">
     <button id="favonly" class="chip" aria-pressed="false" aria-label="Favorites only"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2 6.3 20.3l1.2-6.4L2.8 9.5l6.4-.8z"/></svg><span>Faves</span></button>
-    <label id="order" class="chip" data-order="new"><svg class="o-new" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v16M6 14l6 6 6-6"/></svg><svg class="o-old" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20V4M6 10l6-6 6 6"/></svg><svg class="o-shuf" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h3.5c5 0 6 10 11 10H21M3 17h3.5c1.8 0 3-1 4-2.4M13.5 9.4c1-1.4 2.2-2.4 4-2.4H21M18 4l3 3-3 3M18 14l3 3-3 3"/></svg><svg class="o-likes" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 3 4.5 6.7 4.5c2.1 0 3.6 1.2 4.3 2.4h2c.7-1.2 2.2-2.4 4.3-2.4 3.7 0 5.8 3.9 4.3 7.3C19.5 16.4 12 21 12 21z"/></svg><span id="orderlbl">Newest</span><svg class="caret" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 9h12l-6 7z"/></svg><select id="ordersel" aria-label="Sort order"><option value="new">Newest first</option><option value="old">Oldest first</option><option value="likes">Most liked</option><option value="shuf">Shuffle</option></select></label>
+    <label id="order" class="chip" data-order="new"><svg class="o-new" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v16M6 14l6 6 6-6"/></svg><svg class="o-old" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20V4M6 10l6-6 6 6"/></svg><svg class="o-shuf" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h3.5c5 0 6 10 11 10H21M3 17h3.5c1.8 0 3-1 4-2.4M13.5 9.4c1-1.4 2.2-2.4 4-2.4H21M18 4l3 3-3 3M18 14l3 3-3 3"/></svg><svg class="o-likes" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 3 4.5 6.7 4.5c2.1 0 3.6 1.2 4.3 2.4h2c.7-1.2 2.2-2.4 4.3-2.4 3.7 0 5.8 3.9 4.3 7.3C19.5 16.4 12 21 12 21z"/></svg><svg class="o-un" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7l9 6 9-6M3 6h18v12H3z"/></svg><span id="orderlbl">Newest</span><svg class="caret" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 9h12l-6 7z"/></svg><select id="ordersel" aria-label="Sort order"><option value="new">Newest first</option><option value="un">Unread first</option><option value="old">Oldest first</option><option value="likes">Most liked</option><option value="shuf">Shuffle</option></select></label>
     <button id="listmode" class="chip" aria-pressed="false" aria-label="List view"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13M3.5 6h.01M3.5 12h.01M3.5 18h.01"/></svg><span>List</span></button>
   </div>
   <div class="crow solo" id="crow">
@@ -326,10 +326,10 @@ async function decrypt(keyStr,buf){
   return JSON.parse(text);
 }
 
-// Order: 'new' (newest first, default), 'old', 'likes' (most liked first), 'shuf'.
+// Order: 'new' (newest first, default), 'un' (not yet revealed first), 'old', 'likes' (most liked first), 'shuf'.
 var sortMode='new', ORDK='pp.order', ORDNEXT={new:'old',old:'likes',likes:'shuf',shuf:'new'},
-    ORDLBL={new:'Newest',old:'Oldest',likes:'Liked',shuf:'Shuffle'},
-    ORDARIA={new:'Sort order: newest first',old:'Sort order: oldest first',likes:'Sort order: most liked first',shuf:'Sort order: shuffled'};
+    ORDLBL={new:'Newest',un:'Unread',old:'Oldest',likes:'Liked',shuf:'Shuffle'},
+    ORDARIA={new:'Sort order: newest first',un:'Sort order: unread first',old:'Sort order: oldest first',likes:'Sort order: most liked first',shuf:'Sort order: shuffled'};
 function setOrder(m,keep){
   sortMode=m; store(ORDK,m);
   var b=$('order'); b.setAttribute('data-order',m); $('ordersel').setAttribute('aria-label',ORDARIA[m]); $('orderlbl').textContent=ORDLBL[m]; $('ordersel').value=m;
@@ -354,7 +354,8 @@ function typeCounts(){
   var n={all:0,q:0,s:0}; jokes.forEach(function(j){if(hideMap[j.id]||jauthor!=='*'&&j.au!==jauthor)return; n.all++;n[j.type]++});
   ['all','q','s'].forEach(function(x){$(x==='all'?'t-all':'t-'+x).querySelector('small').textContent=n[x]});
 }
-function hid(j){var s=j.rid||(j.setup+'\u0001'+j.punchline),h=2166136261;for(var i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)}return (h>>>0).toString(36)}
+function hid(j){return hidS(j.rid||(j.setup+'\u0001'+j.punchline))}
+function hidS(s){var h=2166136261;for(var i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)}return (h>>>0).toString(36)}
 // "New" marker: an entry that was not in the app at the last visit stays marked for a day.
 // SEENK holds every id the app has shown; NEWK maps a new id to when it first appeared.
 var SEENK='pp.seen', NEWK='pp.new', NEW_MS=864e5, fresh={}, nFreshNow=0;
@@ -402,12 +403,26 @@ function showPotd(){
 function todayTag(){var s=document.createElement('span'); s.className='badge new'; s.id='todaytag'; s.textContent='today'; s.setAttribute('aria-label','Pick of the day'); return s}
 function sentTag(){var s=document.createElement('span'); s.className='badge sent'; s.textContent='sent'; s.setAttribute('aria-label','Sent'); return s}
 function newTag(){var s=document.createElement('span'); s.className='badge new'; s.textContent='new'; s.setAttribute('aria-label','New since your last visit'); return s}
+// Read: an entry counts as read once its second half was shown on a card (id -> time). Stays on this phone.
+var READK='pp.read', readMapV={};
+function markRead(j){if(readMapV[j.id])return; readMapV[j.id]=Date.now(); store(READK,JSON.stringify(readMapV))}
+function caughtUp(){if(sortMode==='un'&&view.length&&view.every(function(j){return readMapV[j.id]})) toast('All read, newest first',2600)}
 // Text size: '1' in SIZEK means larger text on the card and in the list.
 var SIZEK='pp.size';
 function setBig(on){document.body.classList.toggle('big',on); $('size').setAttribute('aria-pressed',on?'true':'false')}
 function loadFavs(){try{favs=JSON.parse(load(FAVK)||'{}')||{}}catch(e){favs={}}}
 function saveFavs(){store(FAVK,JSON.stringify(favs))}
 
+// Entries merged into another one (aka: their old texts) hand over what was stored under their old ids.
+function carryMerged(){
+  var live={}, n={f:0,h:0,s:0,r:0}; jokes.forEach(function(j){live[j.id]=1});
+  function move(m,o,id,k,ok){if(!m[o])return; if(ok&&!m[id])m[id]=m[o]; delete m[o]; n[k]++}
+  jokes.forEach(function(j){(j.aka||[]).forEach(function(t){
+    var o=hidS(t); if(live[o]) return;
+    move(favs,o,j.id,'f',true); move(hideMap,o,j.id,'h',!favs[j.id]); move(sent,o,j.id,'s',true); move(readMapV,o,j.id,'r',true);
+  })});
+  if(n.f) saveFavs(); if(n.h) store(HIDK,JSON.stringify(hideMap)); if(n.s) store(SENTK,JSON.stringify(sent)); if(n.r) store(READK,JSON.stringify(readMapV));
+}
 function rebuild(keepCurrent){
   var cur=keepCurrent&&view.length?view[order[pos]]:null;
   var q=$('search').value.trim().toLowerCase();
@@ -422,8 +437,9 @@ function rebuild(keepCurrent){
   if(sortMode==='likes'){
     view.sort(function(a,b){return (b.likes||0)-(a.likes||0)||(b.ts||0)-(a.ts||0)||a.idx-b.idx});
   } else if(sortMode!=='shuf'){
-    var dir=sortMode==='new'?-1:1;
+    var dir=sortMode==='old'?1:-1;
     view.sort(function(a,b){return ((a.ts||0)-(b.ts||0))*dir||a.idx-b.idx});
+    if(sortMode==='un') view=view.filter(function(j){return !readMapV[j.id]}).concat(view.filter(function(j){return readMapV[j.id]}));
   }
   order=view.map(function(_,i){return i});
   if(sortMode==='shuf') shuf(order);
@@ -583,7 +599,7 @@ function render(){
   if(!has){
     var m=emptyMsg(); $('empty').querySelector('.et').textContent=m[0]; $('empty').querySelector('.es').textContent=m[1]; $('empty').querySelector('.clearbtn').textContent=m[2];
     $('counter').textContent='0 of '+nVis();var sh=$('empty').querySelector('.showhid'),cb=$('empty').querySelector('.clearbtn');cb.hidden=!m[2];sh.hidden=!nHid();sh.textContent='Show hidden ('+nHid()+')';return}
-  var j=view[order[pos]]; store(POSK,j.id);
+  var j=view[order[pos]]; store(POSK,j.id); if(shown) markRead(j);
   $('setup').textContent=j.setup; $('punch').textContent=j.punchline; $('punch').hidden=!shown;
   $('counter').textContent=(pos+1)+' of '+view.length+(view.length!==nVis()?' (of '+nVis()+')':'');
   $('date').textContent=[j.date?fmtDate(j.date):'', likesTxt(j)].filter(Boolean).join(' · ');
@@ -622,7 +638,7 @@ function wire(){
   $('reveal').onclick=reveal;
   $('empty').querySelector('.clearbtn').onclick=clearFilters;
   // Pick an order directly; a new order starts from its first joke.
-  $('ordersel').onchange=function(){setOrder($('ordersel').value,false); if(listMode) $('list').scrollTop=0};
+  $('ordersel').onchange=function(){setOrder($('ordersel').value,false); if(listMode) $('list').scrollTop=0; caughtUp()};
   $('favonly').onclick=function(){favOnly=!favOnly;$('favonly').setAttribute('aria-pressed',favOnly);rebuild(false)};
   ['t-all','t-q','t-s'].forEach(function(id){$(id).onclick=function(){setType($(id).getAttribute('data-type'))}});
   $('search').oninput=function(){rebuild(false)};
@@ -688,14 +704,14 @@ async function boot(){
   jokes=data.map(function(j,i){j.id=hid(j);j.au=String(j.author||'').toLowerCase();j.type=typeOf(j);j.idx=i;
     if(j.ts==null&&j.date){var t=Date.parse(j.date+'T00:00:00Z');j.ts=isNaN(t)?0:t/1000}
     return j});
-  var so=load(ORDK); if(so==='old'||so==='shuf'||so==='new'||so==='likes'){sortMode=so}
+  var so=load(ORDK); if(so==='old'||so==='shuf'||so==='new'||so==='likes'||so==='un'){sortMode=so}
   $('order').setAttribute('data-order',sortMode); $('ordersel').setAttribute('aria-label',ORDARIA[sortMode]); $('orderlbl').textContent=ORDLBL[sortMode]; $('ordersel').value=sortMode;
-  setBig(load(SIZEK)==='1'); loadFavs(); loadMaps(); markNew(Date.now()); wire(); initAuthors();
+  setBig(load(SIZEK)==='1'); loadFavs(); loadMaps(); readMapV=readMap(READK); carryMerged(); markNew(Date.now()); wire(); initAuthors();
   $('app').hidden=false;
   var resumeId=load(POSK);
   var st=load(TYPEK); if(st==='q'||st==='s') setType(st); else rebuild(false);
-  // Resume on the last card for the ordered views; shuffle starts fresh; new jokes mean start at the top.
-  if(resumeId&&sortMode!=='shuf'&&!nFreshNow&&load(LISTK)!=='1'){
+  // Resume on the last card for the ordered views; shuffle starts fresh; unread starts on the next unread one; new jokes mean start at the top.
+  if(resumeId&&sortMode!=='shuf'&&sortMode!=='un'&&!nFreshNow&&load(LISTK)!=='1'){
     var vi=-1; view.forEach(function(j,i){if(j.id===resumeId)vi=i});
     if(vi>=0){pos=order.indexOf(vi); if(pos<0)pos=0; render()}
   }
