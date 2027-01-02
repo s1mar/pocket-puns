@@ -227,6 +227,12 @@ body.big #setup{font-size:33px} body.big #punch{font-size:34px}
 body.big .item .s{font-size:22px} body.big .item .p{font-size:23px}
 @media (min-width:600px){body.big #setup{font-size:38px} body.big #punch{font-size:42px} body.big .item .s{font-size:24px} body.big .item .p{font-size:26px}}
 @media (max-height:700px){body.big #setup{font-size:29px} body.big #punch{font-size:32px}}
+/* long jokes: the action row stays at the foot of the card while the text scrolls behind it */
+#card{--cx:18px;--cb:14px}
+@media (min-width:600px){#card{--cx:28px;--cb:18px}}
+@media (max-height:700px){#card{--cx:16px;--cb:12px}}
+body.reach #meta{position:sticky;bottom:calc(-1*var(--cb));z-index:1;flex-shrink:0;margin-left:calc(-1*var(--cx));margin-right:calc(-1*var(--cx));margin-bottom:calc(-1*var(--cb));
+  padding-left:var(--cx);padding-right:var(--cx);padding-bottom:var(--cb);background:linear-gradient(0deg,var(--paper) 5px,var(--cherry) 5px 7px,var(--paper) 7px)}
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important}
 }
@@ -614,7 +620,13 @@ function render(){
   a.hidden=!first; if(first) a.href=first.url;
   $('share').hidden=!SHARE||!shown; $('hide').hidden=!shown;
   var f=favs[j.id]; $('fav').setAttribute('aria-pressed',f?'true':'false'); $('fav').innerHTML=f?'&#9733;':'&#9734;';
-  $('card').scrollTop=0;
+  document.body.classList.toggle('reach',REACH&&shown); $('card').scrollTop=0; if(REACH&&shown) showPunch();
+}
+// Long jokes: keep the action row in reach and bring the second half into view once it is revealed.
+var REACH=true;
+function showPunch(){
+  var c=$('card'), p=$('punch'), top=p.offsetTop+(p.offsetParent===c?0:$('body').offsetTop);
+  c.scrollTop=Math.max(0,Math.min(top+p.offsetHeight+12-(c.clientHeight-$('meta').offsetHeight),top-26));
 }
 function go(d){
   if(!view.length)return; pos=(pos+d+view.length)%view.length; shown=false; render();
